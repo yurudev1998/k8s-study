@@ -159,3 +159,6 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+# configmap.yaml
+welcomeMessage: "歡迎來到 Helm 與 ConfigMap 的世界！"

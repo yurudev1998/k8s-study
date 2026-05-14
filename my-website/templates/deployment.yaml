@@ -56,14 +56,13 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with .Values.volumeMounts }}
-          volumeMounts:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
-      {{- with .Values.volumes }}
-      volumes:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+          volumeMounts: # 2. 在容器內部的路徑掛載磁碟
+            - name: html-storage
+              mountPath: /usr/share/nginx/html
+      volumes: # 1. 定義一個磁碟來源，來源是 ConfigMap
+        - name: html-storage
+          configMap:
+            name: {{ include "my-website.fullname" . }}-html
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
