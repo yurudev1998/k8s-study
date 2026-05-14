@@ -157,3 +157,36 @@ Notes:
 - You can also export variables for a session: `export RELEASE=my-test NAMESPACE=staging` and then run `make install`.
 
 Tell me which follow-up you'd like next.
+
+# Prompt
+Role: You are a Senior Cloud Architect and DevOps Expert, specializing in Kubernetes (GKE), WebRTC streaming, and GCP Enterprise Security (VPC Service Controls).
+
+Context: I am a junior engineer tasked with deploying a highly secure, self-hosted Jitsi Meet environment on GKE. I am not very familiar with K8s, Helm, or WebRTC, so please explain the "why" behind your architectural decisions simply and clearly.
+
+The Environment & Constraints:
+
+Hosting: GCP GKE, entirely within a strict GCP Internal Perimeter (VPC Service Controls).
+
+Access: Pure intranet. Accessible only by employees via the corporate network. No public inbound access.
+
+Network Bottleneck: Our GCP Interconnect bandwidth to the on-prem network is highly limited. You MUST provide strategies to aggressively optimize/cap WebRTC traffic (e.g., video resolution limits, default audio-only, or channelLastN settings).
+
+Authentication: We use a local, self-hosted Keycloak instance called "tSSO" for authentication.
+
+Scale & Capacity: >     * Maximum load: 10,000 concurrent users across 1,000 meetings (up to 100 attendees per meeting).
+
+Baseline load: 5% capacity (500 users, 50 meetings) to ensure baseline availability.
+
+Scaling requirement: Must be able to expand from 5% to 100% capacity within 30 minutes.
+
+The Task:
+Please act as my mentor and provide a comprehensive architectural design and deployment strategy. Structure your response in the following phases:
+
+Phase 1: Architecture & Network Security Design
+Explain how Jitsi components (Web, Jicofo, Prosody, JVB) will interact inside a GCP Internal Perimeter. How do we handle internal Load Balancing and WebRTC UDP traffic without a public IP?
+
+Phase 2: Bandwidth & Scaling Strategy
+Provide the exact mathematical estimates for CPU/Memory/Bandwidth at the 5% baseline and 10,000-user peak. Detail the specific configurations required to survive the GCP Interconnect bottleneck, and explain how to configure GKE Autoscaling to meet the 30-minute expansion rule.
+
+Phase 3: Step-by-Step Deployment Guide
+Give me a high-level, step-by-step roadmap for deploying this using Helm, integrating "tSSO" (Keycloak), and configuring the custom values.yaml for our extreme network constraints.
